@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Generate a professional, tailored cover letter with AI." />
+  <title>CoverCraft AI | Cover Letter Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-glow glow-one"></div>
+  <div class="page-glow glow-two"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="CoverCraft AI home">
+      <span class="brand-icon">C</span>
+      <span>CoverCraft <strong>AI</strong></span>
+    </a>
+    <div class="ai-badge"><span></span> Powered by Gemini</div>
+  </header>
+
+  <main class="container">
+    <section class="hero-copy">
+      <p class="eyebrow">AI CAREER ASSISTANT</p>
+      <h1>Build a cover letter that sounds like <span>you.</span></h1>
+      <p>Enter the job details and your key skills. CoverCraft AI creates a professional, tailored draft in seconds.</p>
+    </section>
+
+    <section class="workspace" aria-label="Cover letter generator">
+      <div class="panel form-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="step-label">STEP 01</p>
+            <h2>Tell us about the role</h2>
+          </div>
+          <button id="clearBtn" class="text-button" type="button">Clear form</button>
+        </div>
+
+        <form id="coverLetterForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Candidate name</label>
+              <input id="name" name="name" type="text" placeholder="e.g. Mansi Yadav" maxlength="80" autocomplete="name" required />
+            </div>
+
+            <div class="field">
+              <label for="role">Job role</label>
+              <input id="role" name="role" type="text" placeholder="e.g. Frontend Developer" maxlength="100" required />
+            </div>
+
+            <div class="field">
+              <label for="company">Target company</label>
+              <input id="company" name="company" type="text" placeholder="e.g. Google" maxlength="100" required />
+            </div>
+
+            <div class="field">
+              <label for="skills">Key skills</label>
+              <input id="skills" name="skills" type="text" placeholder="HTML, CSS, JavaScript, Git" maxlength="500" required />
+            </div>
+          </div>
+
+          <div class="field textarea-field">
+            <div class="label-row">
+              <label for="jobDescription">Job description</label>
+              <span id="characterCount">0 / 2500</span>
+            </div>
+            <textarea id="jobDescription" name="jobDescription" rows="8" maxlength="2500" placeholder="Paste the important responsibilities and requirements here..." required></textarea>
+          </div>
+
+          <div id="formMessage" class="message" role="alert" aria-live="polite"></div>
+
+          <button id="generateBtn" class="primary-button" type="submit">
+            <span class="button-icon">✦</span>
+            <span id="generateBtnText">Generate Cover Letter</span>
+            <span class="button-arrow">→</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="panel output-panel">
+        <div class="panel-heading output-heading">
+          <div>
+            <p class="step-label">STEP 02</p>
+            <h2>Your cover letter</h2>
+          </div>
+          <button id="copyBtn" class="copy-button" type="button" disabled>
+            <span>⧉</span> Copy
+          </button>
+        </div>
+
+        <div id="outputArea" class="output-area">
+          <div id="emptyState" class="empty-state">
+            <div class="document-icon">
+              <span></span><span></span><span></span>
+            </div>
+            <h3>Your generated letter will appear here</h3>
+            <p>Complete the form and select “Generate Cover Letter” to create a tailored draft.</p>
+          </div>
+
+          <div id="loadingState" class="loading-state hidden" aria-live="polite">
+            <div class="spinner"></div>
+            <h3>Generating your cover letter...</h3>
+            <p>Gemini is matching your skills to the role.</p>
+          </div>
+
+          <article id="letterContent" class="letter-content hidden" tabindex="0"></article>
+        </div>
+
+        <div id="copyMessage" class="copy-message" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="trust-row" aria-label="Project benefits">
+      <div><span>✓</span><p><strong>Tailored output</strong><br />Uses your job details</p></div>
+      <div><span>✓</span><p><strong>Secure API setup</strong><br />Key stays on the server</p></div>
+      <div><span>✓</span><p><strong>Easy to copy</strong><br />One-click clipboard utility</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>CoverCraft AI · Built with HTML, CSS, JavaScript, Node.js and Gemini API</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
